@@ -1,0 +1,110 @@
+/* BAC Management System — Custom Vaadin theme */
+/* Extends Lumo with the archival navy/gold palette */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  /* Lumo token overrides */
+  --lumo-primary-color:         #0D2B55;
+  --lumo-primary-color-50pct:   rgba(13, 43, 85, 0.5);
+  --lumo-primary-color-10pct:   rgba(13, 43, 85, 0.1);
+  --lumo-primary-text-color:    #0D2B55;
+  --lumo-primary-contrast-color:#FFFFFF;
+
+  --lumo-base-color:            #F7F7F4;
+  --lumo-body-text-color:       #0F1923;
+  --lumo-secondary-text-color:  #5A6478;
+  --lumo-disabled-text-color:   #9EA7B8;
+
+  --lumo-success-color:         #2E7D32;
+  --lumo-success-text-color:    #2E7D32;
+  --lumo-error-color:           #C62828;
+  --lumo-warning-color:         #E65100;
+
+  --lumo-border-radius-m:       4px;
+  --lumo-border-radius-s:       2px;
+  --lumo-border-radius-l:       6px;
+
+  --lumo-font-family:           'Inter', sans-serif;
+
+  /* BAC-specific tokens */
+  --bac-accent:                 #B8973A;
+  --bac-accent-light:           rgba(184, 151, 58, 0.12);
+  --bac-navy:                   #0D2B55;
+  --bac-navy-dark:              #0a2247;
+}
+
+/* Typography */
+h1, h2, h3 {
+  font-family: 'DM Serif Display', serif;
+  font-weight: 400;
+}
+
+vaadin-grid {
+  font-family: 'Inter', sans-serif;
+  font-size: var(--lumo-font-size-s);
+}
+
+/* Mono for reference numbers, amounts in grid cells */
+vaadin-grid-cell-content[slot*="vaadin-grid-cell"] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sidebar / SideNav */
+vaadin-side-nav-item::part(item) {
+  font-size: var(--lumo-font-size-s);
+  font-weight: 500;
+}
+
+vaadin-side-nav-item[active]::part(item) {
+  background-color: var(--lumo-primary-color-10pct);
+  color: var(--lumo-primary-color);
+  border-left: 2px solid var(--bac-accent);
+}
+
+/* AppLayout drawer */
+vaadin-app-layout::part(drawer) {
+  background-color: var(--bac-navy);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+vaadin-side-nav-item::part(item) {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+vaadin-side-nav-item:hover::part(item) {
+  background-color: rgba(255, 255, 255, 0.07);
+  color: white;
+}
+
+vaadin-side-nav-item[active]::part(item) {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: white;
+  border-left: 2px solid var(--bac-accent);
+}
+
+/* Primary button */
+vaadin-button[theme~="primary"] {
+  background-color: var(--bac-navy);
+  color: white;
+}
+
+vaadin-button[theme~="primary"]:hover {
+  background-color: var(--bac-navy-dark);
+}
+
+/* Badge-like spans */
+.status-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  padding: 2px 8px;
+  border-radius: 2px;
+  border: 1px solid;
+}
+
+.status-for-bac   { background: #EFF6FF; color: #1D4ED8; border-color: #BFDBFE; }
+.status-approved  { background: #F0FDF4; color: #15803D; border-color: #BBF7D0; }
+.status-draft     { background: #FFFBEB; color: #B45309; border-color: #FDE68A; }
+.status-cancelled { background: #FEF2F2; color: #B91C1C; border-color: #FECACA; }

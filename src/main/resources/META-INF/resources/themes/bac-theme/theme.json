@@ -1,0 +1,5 @@
+{
+  "parent": "lumo",
+  "lumoImports": ["typography", "color", "spacing", "badge", "utility"],
+  "importCss": ["styles.css"]
+}
